@@ -461,6 +461,7 @@ def build_email(digest: str) -> str:
        <div class="footer">
             <p>Curated from 40+ trusted Appalachian news sources across the 13-state region.</p>
             <p>Questions or feedback? Reply to this email.</p>
+            <p>✍️ Read editor Jim Branscome's own reporting and commentary on Appalachia, free, at <a href="https://jbranx.substack.com">jbranx.substack.com</a>.</p>
             <p>📬 Know someone who should read this? <a href="https://jbranx.github.io/Appalachian-News-Aggregator/">Share this link</a> so they can subscribe.</p>
             <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSeqq0YbOTAI0bz0PbzTSbUBbK2usl2E0GDUo9glISXueAdfXg/viewform">Unsubscribe</a></p>
         </div>
