@@ -353,6 +353,31 @@ Make the digest engaging and informative. Focus on stories that matter to people
             else:
                 raise
 
+def editor_note() -> str:
+    """Time-limited note from the editor, shown above the day's stories.
+
+    Land study note runs Dec 3 through Dec 31, 2026 (Arizona dates).
+    Before Dec 7 it says the Substack article is coming; from Dec 7 on it points to the Substack.
+    Returns an empty string outside that window.
+    """
+    from datetime import timezone
+    az_today = datetime.now(timezone(timedelta(hours=-7))).date()
+    start, substack_day, end = datetime(2026, 12, 3).date(), datetime(2026, 12, 7).date(), datetime(2026, 12, 31).date()
+    if not (start <= az_today <= end):
+        return ""
+    if az_today < substack_day:
+        article = "A full article with maps and charts goes out on my Substack on December 7."
+    else:
+        article = ('A full article with maps and charts is on my Substack at '
+                   '<a href="https://jbranx.substack.com" style="color:#2c5530;">jbranx.substack.com</a>.')
+    return f"""<div style="background-color:#fdf8ec; border-left:4px solid #2c5530; border-radius:5px; padding:15px 18px; margin:0 0 25px 0; font-size:15px; color:#333;">
+            <p style="margin:0 0 8px 0; font-weight:bold; color:#2c5530;">A new look at who owns the coalfields</p>
+            <p style="margin:0 0 8px 0;">The Appalachian Land Study Collective has renewed the count of who owns the land in Central Appalachia, the first since the 1981 land study. I have revised my free guide, <em>Changing the Names on the Deeds</em>, with a new chapter that takes a first look at what its OpenLand records show for 60 coal counties in Kentucky, West Virginia, Virginia and Tennessee.</p>
+            <p style="margin:0 0 8px 0;">The revised guide is free at <a href="https://doi.org/10.5281/zenodo.23679576" style="color:#2c5530;">doi.org/10.5281/zenodo.23679576</a>. {article}</p>
+            <p style="margin:0;">&mdash; Jim Branscome</p>
+        </div>"""
+
+
 def build_email(digest: str) -> str:
     """Build the complete HTML email."""
     today = datetime.now().strftime("%B %d, %Y")
@@ -455,7 +480,7 @@ def build_email(digest: str) -> str:
         <p style="background-color:#eef5ee; border-radius:5px; padding:10px; font-size:14px; color:#2c5530; text-align:center; margin:0 0 25px 0;">
             New sending address: please add <strong>appalachiadailynews@gmail.com</strong> to your contacts so the Daily News reaches your inbox instead of spam or junk.
         </p>
-        
+        {editor_note()}
         {digest}
         
        <div class="footer">
